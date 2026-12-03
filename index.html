@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="RentSafe: know your rent agreement before you sign. We find risky clauses and explain them in simple words.">
+<meta name="theme-color" content="#FFF7EC">
+<title>RentSafe - Know your rent agreement before you sign</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FFF7EC;--ink:#1B1A2E;--mu:#4B4A63;--bd:#E7DCC8;--ind:#3B2FD9;--indt:#3730A3;--indl:#E0E7FF;--coral:#FF7A59;--sun:#FFD166;--sunt:#2B1B00;--card:#FFFFFF}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 'Plus Jakarta Sans',system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer}
+.app{max-width:480px;margin:0 auto;padding:20px 20px 48px}
+.screen{display:flex;flex-direction:column;gap:16px}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--ind);outline-offset:2px}
+
+/* top bar */
+.bar{display:flex;align-items:center;justify-content:space-between;min-height:44px}
+.brand{display:flex;align-items:center;gap:10px}
+.logo{width:40px;height:40px;border-radius:12px;background:var(--ind);display:flex;align-items:center;justify-content:center;flex:none}
+.brand b{font-size:20px;font-weight:800;letter-spacing:-.3px}
+.chip{background:var(--card);border:1px solid var(--bd);border-radius:999px;padding:8px 14px;font-size:12px;font-weight:700;color:var(--indt);min-height:36px}
+.back{width:40px;height:40px;border-radius:12px;background:var(--card);border:1px solid var(--bd);display:flex;align-items:center;justify-content:center;flex:none}
+.bar h2{margin:0;font-size:18px;font-weight:800}
+.badge{background:var(--indl);color:var(--indt);border-radius:999px;padding:6px 10px;font-size:11px;font-weight:700}
+.spacer{width:40px}
+
+/* hero */
+.hero{position:relative;background:var(--ind);border-radius:28px;padding:22px;overflow:hidden;display:flex;flex-direction:column;gap:12px}
+.hero .c1{position:absolute;right:-36px;top:-40px;width:150px;height:150px;border-radius:50%;background:var(--coral)}
+.hero .c2{position:absolute;right:62px;top:-22px;width:56px;height:56px;border-radius:50%;background:var(--sun)}
+.hero>*:not(.c1):not(.c2){position:relative}
+.pill-w{align-self:flex-start;background:#fff;color:var(--indt);border-radius:999px;padding:6px 12px;font-size:12px;font-weight:700}
+.hero h1{margin:0;font-size:28px;line-height:1.2;font-weight:800;color:#fff;letter-spacing:-.5px;max-width:300px}
+.hero p{margin:0;font-size:14px;line-height:1.5;color:var(--indl);max-width:300px}
+.row{display:flex;gap:10px}
+.hero .row{margin-top:6px}
+.btn{min-height:50px;border:0;border-radius:16px;display:flex;align-items:center;justify-content:center;gap:8px;padding:0 16px;font-size:14px;font-weight:800;text-align:center}
+.btn.sun{flex:1.2;background:var(--sun);color:var(--sunt)}
+.btn.white{flex:1;background:#fff;color:var(--indt)}
+.btn.main{width:100%;min-height:52px;background:var(--ind);color:#fff;font-size:15px}
+.btn.line{width:100%;min-height:48px;background:var(--card);border:1px solid var(--bd);color:var(--indt)}
+.btn:disabled{opacity:.55;cursor:default}
+h3.sec{margin:4px 0 0;font-size:16px;font-weight:800}
+
+/* tiles */
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.tile{border-radius:18px;padding:12px;display:flex;align-items:center;gap:10px;min-height:64px}
+.tile .ic{width:38px;height:38px;border-radius:12px;display:flex;align-items:center;justify-content:center;flex:none}
+.tile b{display:block;font-size:13px;font-weight:800}
+.tile span{font-size:12px}
+.t-red{background:#FFE4E6;color:#9F1239}.t-red .ic{background:#E11D48}
+.t-amb{background:#FEF3C7;color:#92400E}.t-amb .ic{background:#D97706}
+.t-grn{background:#DCFCE7;color:#166534}.t-grn .ic{background:#16A34A}
+.t-ind{background:#E0E7FF;color:#3730A3}.t-ind .ic{background:#4F46E5}
+.t-cyn{background:#CFFAFE;color:#155E75}.t-cyn .ic{background:#0891B2}
+.t-pnk{background:#FCE7F3;color:#9D174D}.t-pnk .ic{background:#DB2777}
+button.tool{background:var(--card);border:1px solid var(--bd);color:var(--ink);text-align:left;width:100%}
+button.tool .ic{background:var(--indl)}
+.note{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:12px 14px;display:flex;align-items:center;gap:10px;font-size:12px;line-height:1.4;color:var(--mu)}
+
+/* cards and forms */
+.card{background:var(--card);border:1px solid var(--bd);border-radius:22px;padding:16px}
+.card h4{margin:0 0 8px;font-size:16px;font-weight:800}
+label{display:block;font-size:13px;font-weight:700;color:var(--mu);margin:14px 0 6px}
+label:first-child{margin-top:0}
+input,textarea,select{width:100%;min-height:48px;padding:12px;border:1.5px solid var(--bd);border-radius:14px;background:#FFFDF9}
+textarea{min-height:150px;resize:vertical}
+input[type=file]{padding:8px;font-size:14px;color:var(--mu)}
+input[type=file]::file-selector-button{margin-right:10px;padding:9px 14px;border:0;border-radius:10px;background:var(--indl);color:var(--indt);font:inherit;font-weight:800;cursor:pointer}
+.seg{display:flex;gap:4px;padding:4px;background:#FFF1DC;border-radius:14px}
+.seg button{flex:1;min-height:42px;border:0;border-radius:11px;background:transparent;color:var(--mu);font-weight:800;font-size:14px}
+.seg button[aria-pressed=true]{background:var(--ind);color:#fff}
+.small{font-size:12px;line-height:1.45;color:var(--mu)}
+.err{background:#FFE4E6;color:#9F1239;padding:12px;border-radius:14px;font-size:14px;font-weight:600}
+.stat{display:flex;align-items:center;gap:10px;font-weight:700;font-size:14px}
+.spin{width:18px;height:18px;border:3px solid var(--bd);border-top-color:var(--ind);border-radius:50%;animation:s 1s linear infinite;flex:none}
+@keyframes s{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.spin{animation:none}}
+
+/* result */
+.score{position:relative;background:var(--ind);border-radius:28px;padding:20px;overflow:hidden;display:flex;align-items:center;gap:18px}
+.score .c1{position:absolute;right:-30px;top:-34px;width:110px;height:110px;border-radius:50%;background:var(--coral)}
+.ringbox{position:relative;width:116px;height:116px;flex:none}
+.ringbox .n{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff}
+.ringbox .n b{font-size:34px;font-weight:800;line-height:1}
+.ringbox .n span{font-size:12px;color:var(--indl)}
+.score .tx{position:relative;display:flex;flex-direction:column;gap:8px;min-width:0}
+.score .tx small{font-size:13px;font-weight:700;color:var(--indl)}
+.score .tx strong{font-size:22px;line-height:1.2;font-weight:800;color:#fff}
+.lvl{align-self:flex-start;border-radius:999px;padding:5px 10px;font-size:12px;font-weight:800}
+.lvl.m{background:var(--sun);color:var(--sunt)}.lvl.h{background:#FFE4E6;color:#9F1239}.lvl.l{background:#DCFCE7;color:#166534}.lvl.n{background:#fff;color:var(--indt)}
+.counts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.counts div{border-radius:18px;padding:12px 8px;text-align:center}
+.counts b{display:block;font-size:24px;font-weight:800;line-height:1.1}
+.counts span{font-size:12px;font-weight:700}
+.secrow{display:flex;align-items:center;justify-content:space-between;margin-top:4px}
+.secrow h3{margin:0;font-size:16px;font-weight:800}
+.mini{background:var(--card);border:1px solid var(--bd);border-radius:999px;padding:7px 12px;font-size:12px;font-weight:800;color:var(--indt);min-height:34px}
+.cl{background:var(--card);border:1px solid var(--bd);border-radius:22px;padding:14px;display:flex;gap:12px}
+.cl .ic{width:40px;height:40px;border-radius:13px;display:flex;align-items:center;justify-content:center;flex:none}
+.cl .bd{display:flex;flex-direction:column;gap:6px;min-width:0;flex:1}
+.cl .hd{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.cl .hd b{font-size:15px;font-weight:800}
+.tag{border-radius:999px;padding:3px 9px;font-size:11px;font-weight:800}
+.cl .ex{font-size:12px;color:var(--mu);font-style:italic}
+.cl .mn{font-size:13px;line-height:1.5;color:var(--mu)}
+.tip{border-radius:12px;padding:8px 10px;font-size:12px;line-height:1.45;font-weight:600}
+.r .ic{background:#E11D48}.r .tag{background:#FFE4E6;color:#9F1239}.r .tip{background:#FFF1F2;color:#9F1239}
+.y .ic{background:#D97706}.y .tag{background:#FEF3C7;color:#92400E}.y .tip{background:#FFFBEB;color:#92400E}
+.g .ic{background:#16A34A}.g .tag{background:#DCFCE7;color:#166534}
+.tip.w{background:var(--indl);color:var(--indt)}
+.draft{white-space:pre-wrap;background:#FFFDF9;border:1.5px solid var(--bd);border-radius:14px;padding:12px;font-size:14px}
+.disc{font-size:12px;color:var(--mu);text-align:center;margin:0}
+
+/* deposit / move-in */
+.big{font-size:32px;font-weight:800;line-height:1.2}
+.dep{background:var(--ind);color:#fff;border-radius:22px;padding:16px}
+.dep .small{color:var(--indl)}
+.chk{border-top:1px solid var(--bd);padding:14px 0}
+.chk:first-child{border-top:0;padding-top:0}
+.chk .hd{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
+.chk .hd b{font-size:15px;font-weight:800}
+.thumbs{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.thumbs img{width:60px;height:60px;object-fit:cover;border-radius:10px;border:1px solid var(--bd)}
+.foot{text-align:center;margin-top:20px}
+</style>
+</head>
+<body>
+<div class="app">
+
+<!-- HOME -->
+<section id="s-home" class="screen">
+ <div class="bar">
+  <div class="brand">
+   <div class="logo" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></div>
+   <b>RentSafe</b>
+  </div>
+  <button class="chip" id="lang" type="button">English</button>
+ </div>
+
+ <div class="hero">
+  <div class="c1"></div><div class="c2"></div>
+  <span class="pill-w">Free · No login needed</span>
+  <h1>Know your rent agreement before you sign</h1>
+  <p>We find risky clauses and explain them in simple words.</p>
+  <div class="row">
+   <button class="btn sun" id="goUpload" type="button"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2B1B00" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg>Upload</button>
+   <button class="btn white" id="goPaste" type="button"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#3730A3" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="5" width="12" height="16" rx="2"/><path d="M9 5a3 3 0 0 1 6 0M9 11h6M9 15h4"/></svg>Paste</button>
+  </div>
+ </div>
+
+ <h3 class="sec">What we check for you</h3>
+ <div class="grid">
+  <div class="tile t-red"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></div><div><b>Lock-in</b><span>Leave early?</span></div></div>
+  <div class="tile t-amb"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><path d="M4 7l10-3v3"/><circle cx="16" cy="13" r="1"/></svg></div><div><b>Deposit</b><span>Refund clear?</span></div></div>
+  <div class="tile t-grn"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg></div><div><b>Rent hike</b><span>Fair or not?</span></div></div>
+  <div class="tile t-ind"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg></div><div><b>Notice</b><span>Days to leave</span></div></div>
+  <div class="tile t-cyn"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v9H4z"/><path d="M10 20v-5h4v5"/></svg></div><div><b>Repairs</b><span>Who pays?</span></div></div>
+  <div class="tile t-pnk"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4"/><path d="M10 8l-4 4 4 4M6 12h10"/></svg></div><div><b>Exit rules</b><span>Penalties</span></div></div>
+ </div>
+
+ <h3 class="sec">More tools</h3>
+ <div class="grid">
+  <button class="tile tool" id="goDeposit" type="button"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#3730A3" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18"/></svg></div><div><b>Deposit tracker</b><span>When do I get it back?</span></div></button>
+  <button class="tile tool" id="goMove" type="button"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#3730A3" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7"/><path d="M6 10v10h12V10"/></svg></div><div><b>Move-in list</b><span>Save your deposit</span></div></button>
+ </div>
+
+ <div class="note">
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#3730A3" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+  <span>Hide names and Aadhaar numbers before you upload.</span>
+ </div>
+ <p class="small foot">Built by Abhishek Singh</p>
+</section>
+
+<!-- INPUT -->
+<section id="s-input" class="screen" hidden>
+ <div class="bar">
+  <button class="back" type="button" data-go="home" aria-label="Back to home"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1B1A2E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+  <h2>Your agreement</h2><span class="spacer"></span>
+ </div>
+ <div class="card">
+  <label for="city">City or state</label>
+  <input id="city" placeholder="For example: Pune, Maharashtra" autocomplete="off">
+  <label id="howl">How do you want to add it?</label>
+  <div class="seg" role="group" aria-labelledby="howl">
+   <button type="button" id="mPhoto" aria-pressed="true">Photo</button>
+   <button type="button" id="mPaste" aria-pressed="false">Paste text</button>
+  </div>
+  <div id="pPhoto">
+   <label for="img">Photos of the agreement (up to 3)</label>
+   <input id="img" type="file" accept="image/*" multiple>
+   <p class="small">Photos are not cleaned. Cover your name, phone and Aadhaar before you take them.</p>
+  </div>
+  <div id="pPaste" hidden>
+   <label for="txt">Paste the agreement text</label>
+   <textarea id="txt" placeholder="Paste the agreement text here"></textarea>
+   <p class="small">Email, phone, Aadhaar and PAN numbers are removed from the text before it is sent to AI.</p>
+  </div>
+  <p class="small">The text goes to a free AI service. Some free plans let companies use data to improve their products, so do not add very private details.</p>
+  <div style="display:flex;flex-direction:column;gap:10px;margin-top:14px">
+   <button class="btn main" id="go" type="button">Check my agreement</button>
+   <button class="btn line" id="demo" type="button">Try a sample agreement</button>
+  </div>
+  <div id="status" class="stat" role="status" aria-live="polite" style="margin-top:14px" hidden><span class="spin"></span><span id="stxt"></span></div>
+  <div id="err" class="err" role="alert" style="margin-top:14px" hidden></div>
+ </div>
+</section>
+
+<!-- RESULT -->
+<section id="s-result" class="screen" hidden>
+ <div class="bar">
+  <button class="back" type="button" data-go="home" aria-label="Back to home"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1B1A2E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+  <h2>Your result</h2>
+  <span class="badge" id="sampleb" hidden>Sample</span><span class="spacer" id="sampleSp"></span>
+ </div>
+
+ <div class="score">
+  <div class="c1"></div>
+  <div class="ringbox">
+   <svg id="ring" width="116" height="116" viewBox="0 0 116 116" role="img" aria-label="Safety score"></svg>
+   <div class="n"><b id="sc">0</b><span id="scs">out of 100</span></div>
+  </div>
+  <div class="tx"><small>Safety score</small><strong id="vt"></strong><span class="lvl" id="lvl"></span></div>
+ </div>
+ <p id="sum" class="mn small" style="margin:0;font-size:14px;color:var(--ink)"></p>
+
+ <div class="counts" id="counts">
+  <div style="background:#FFE4E6;color:#9F1239"><b id="nR">0</b><span>High risk</span></div>
+  <div style="background:#FEF3C7;color:#92400E"><b id="nY">0</b><span>To check</span></div>
+  <div style="background:#DCFCE7;color:#166534"><b id="nG">0</b><span>Fine</span></div>
+ </div>
+
+ <div class="secrow"><h3>What to look at</h3><button class="mini" id="speak" type="button">Listen</button><button class="mini" id="stop" type="button" hidden>Stop</button></div>
+ <div id="cls" class="screen" style="gap:12px"></div>
+
+ <div id="more" class="screen" style="gap:12px">
+  <h3 class="sec">More to know</h3>
+  <div class="card"><h4>Registration and stamp duty</h4><p id="reg" class="mn" style="margin:0;font-size:14px"></p></div>
+  <div class="card" id="misCard"><h4>Clauses that are missing</h4><div id="mis" class="screen" style="gap:10px"></div></div>
+  <div class="card"><h4>City rules</h4><p id="loc" style="margin:0;font-size:14px"></p><p class="small" style="margin:8px 0 0">This is general information. Check with a local lawyer or the official site.</p></div>
+  <div class="card"><h4>Message to your landlord</h4><div class="draft" id="draft"></div>
+   <div class="row" style="margin-top:12px"><button class="btn main" id="copy" type="button" style="flex:1">Copy message</button><button class="btn line" id="tosave" type="button" style="flex:1">Track deposit</button></div>
+   <div id="copymsg" class="small" role="status" style="margin-top:8px"></div>
+  </div>
+ </div>
+
+ <div style="display:flex;flex-direction:column;gap:10px;margin-top:4px">
+  <button class="btn main" type="button" data-go="home">Check another agreement</button>
+  <button class="btn line" id="save" type="button"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#3730A3" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12M7 11l5 5 5-5"/><path d="M4 19h16"/></svg>Save summary</button>
+  <div id="savemsg" class="small" role="status" style="text-align:center"></div>
+ </div>
+ <p class="disc">This app only helps you understand. It is not legal advice. Confirm with an expert before you sign.</p>
+</section>
+
+<!-- DEPOSIT -->
+<section id="s-deposit" class="screen" hidden>
+ <div class="bar">
+  <button class="back" type="button" data-go="home" aria-label="Back to home"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1B1A2E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+  <h2>Deposit tracker</h2><span class="spacer"></span>
+ </div>
+ <div class="dep" id="dCard" hidden><div class="small">Your deposit</div><div class="big" id="dBig"></div><div id="dInfo" style="margin-top:6px;font-weight:700"></div></div>
+ <div class="card">
+  <label for="dAmt">Deposit amount (Rs)</label><input id="dAmt" type="number" inputmode="numeric" min="0">
+  <label for="dPaid">Date you paid it</label><input id="dPaid" type="date">
+  <label for="dMove">Date you leave the house</label><input id="dMove" type="date">
+  <label for="dDays">Days the landlord has to refund it (as per agreement)</label><input id="dDays" type="number" inputmode="numeric" min="0" placeholder="For example 15">
+  <button class="btn main" id="dSave" type="button" style="margin-top:16px">Save</button>
+  <p class="small" style="margin:10px 0 0">Your data is saved only in this browser.</p>
+ </div>
+</section>
+
+<!-- MOVE-IN -->
+<section id="s-move" class="screen" hidden>
+ <div class="bar">
+  <button class="back" type="button" data-go="home" aria-label="Back to home"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1B1A2E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+  <h2>Move-in list</h2><span class="spacer"></span>
+ </div>
+ <div class="card">
+  <p class="small" style="margin:0 0 12px">Note the condition of everything when you get the house and take photos. It helps you get your deposit back when you leave.</p>
+  <div id="mlist"></div>
+  <button class="btn main" id="mcopy" type="button" style="margin-top:16px">Copy report</button>
+  <div id="mmsg" class="small" role="status" style="margin-top:8px"></div>
+  <p class="small" style="margin:8px 0 0">Photos stay only while this page is open. Text notes are saved.</p>
+ </div>
+</section>
+
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+let last=null,busy=false,timer=null,isSample=false,mode='photo';
+const SCREENS=['home','input','result','deposit','move'];
+
+const DEMO=`RENT AGREEMENT
+Landlord Mr. Sharma (Ph: 9876543210, email sharma@example.com) rents the flat to the Tenant for Rs 22,000 per month. This agreement is for 11 months and is not registered.
+1. Security deposit of three months rent (Rs 66,000) is paid by the Tenant. It will be refunded after vacating, after deducting any amount the Landlord thinks fit.
+2. Rent may be increased by the Landlord by up to 20 percent at any time with 7 days notice.
+3. Lock-in period is 11 months. If the Tenant leaves earlier, the Tenant pays 3 months rent as penalty. The Landlord may ask the Tenant to vacate with 7 days notice for any reason.
+4. All repairs, big or small, are the Tenant's responsibility. At exit the Tenant must repaint the whole flat, including normal wear and tear.
+5. The Landlord or his representative may enter the flat at any time without notice.
+6. Society maintenance and any other charges will be extra and paid by the Tenant.`;
+
+function mk(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e;}
+const esc=s=>s==null?'':String(s);
+const store={get(k){try{return JSON.parse(localStorage.getItem(k));}catch(e){return null;}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}};
+function showErr(t){$('err').textContent=t;$('err').hidden=false;}
+
+/* ---------- navigation ---------- */
+function show(id,push=true){
+ if(id==='result'&&!last)id='home';
+ SCREENS.forEach(n=>$('s-'+n).hidden=(n!==id));
+ if(push)history.pushState({s:id},'','#'+id);
+ scrollTo(0,0);
+}
+addEventListener('popstate',e=>show((e.state&&e.state.s)||'home',false));
+history.replaceState({s:'home'},'','#home');
+document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>show(b.dataset.go)));
+
+/* ---------- language (for the AI answer) ---------- */
+let lang=store.get('lang')==='hinglish'?'hinglish':'en';
+function drawLang(){
+ const t=lang==='en'?'English':'Hinglish';
+ $('lang').textContent=t;
+ $('lang').setAttribute('aria-label','Answer language: '+t+'. Tap to change.');
+}
+$('lang').addEventListener('click',()=>{lang=lang==='en'?'hinglish':'en';store.set('lang',lang);drawLang();});
+drawLang();
+
+/* ---------- input ---------- */
+function setMode(m){
+ mode=m;
+ $('mPhoto').setAttribute('aria-pressed',m==='photo');
+ $('mPaste').setAttribute('aria-pressed',m==='paste');
+ $('pPhoto').hidden=(m!=='photo');
+ $('pPaste').hidden=(m!=='paste');
+}
+function openInput(m){setMode(m);$('err').hidden=true;show('input');}
+$('goUpload').addEventListener('click',()=>openInput('photo'));
+$('goPaste').addEventListener('click',()=>openInput('paste'));
+$('mPhoto').addEventListener('click',()=>setMode('photo'));
+$('mPaste').addEventListener('click',()=>setMode('paste'));
+$('demo').addEventListener('click',()=>{setMode('paste');$('txt').value=DEMO;if(!$('city').value)$('city').value='Pune, Maharashtra';});
+
+// Remove personal details before the text is sent to AI
+function redact(t){
+ return t
+  .replace(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/gi,'[email]')
+  .replace(/\b\d{4}[\s-]?\d{4}[\s-]?\d{4}\b/g,'[id]')
+  .replace(/\b[A-Z]{5}\d{4}[A-Z]\b/g,'[pan]')
+  .replace(/(\+?91[\s-]?)?\b[6-9]\d{9}\b/g,'[phone]');
+}
+// Shrink photos (max 1400px, JPEG) so the upload is fast
+function shrink(file){
+ return new Promise((ok,no)=>{
+  const u=URL.createObjectURL(file),im=new Image();
+  im.onload=()=>{
+   const k=Math.min(1,1400/Math.max(im.width,im.height));
+   const c=document.createElement('canvas');
+   c.width=Math.max(1,Math.round(im.width*k));c.height=Math.max(1,Math.round(im.height*k));
+   c.getContext('2d').drawImage(im,0,0,c.width,c.height);
+   URL.revokeObjectURL(u);
+   ok({mime:'image/jpeg',data:c.toDataURL('image/jpeg',0.8).split(',')[1]});
+  };
+  im.onerror=()=>{URL.revokeObjectURL(u);no(new Error('img'));};
+  im.src=u;
+ });
+}
+
+const MSGS=['Reading your agreement...','Checking the clauses...','Writing your message to the landlord...'];
+$('go').addEventListener('click',async()=>{
+ if(busy)return;
+ const raw=mode==='paste'?$('txt').value.trim():'';
+ const text=redact(raw);
+ const files=mode==='photo'?Array.from($('img').files||[]).slice(0,3):[];
+ $('err').hidden=true;
+ if(!text&&!files.length){showErr(mode==='paste'?'Paste the agreement text first.':'Choose a photo of the agreement first.');return;}
+ busy=true;$('go').disabled=true;
+ $('status').hidden=false;let i=0;$('stxt').textContent=MSGS[0];
+ timer=setInterval(()=>{i=Math.min(i+1,MSGS.length-1);$('stxt').textContent=MSGS[i];},4000);
+ try{
+  const images=[];
+  for(const f of files)images.push(await shrink(f));
+  const res=await fetch('/api/check',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({city:$('city').value.trim(),text,images,lang})});
+  let j={};try{j=await res.json();}catch(e){}
+  if(!res.ok||!j.result)showErr(j.error||'Something went wrong. Please try again.');
+  else{isSample=(raw===DEMO);render(j.result);show('result');}
+ }catch(e){
+  showErr('Internet or photo problem. Please check and try again.');
+ }
+ clearInterval(timer);$('status').hidden=true;busy=false;$('go').disabled=false;
+});
+
+/* ---------- result ---------- */
+const IC={
+ lock:'<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
+ wallet:'<path d="M4 7h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><path d="M4 7l10-3v3"/><circle cx="16" cy="13" r="1"/>',
+ trend:'<path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/>',
+ cal:'<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/>',
+ home:'<path d="M4 11l8-7 8 7v9H4z"/><path d="M10 20v-5h4v5"/>',
+ exit:'<path d="M14 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4"/><path d="M10 8l-4 4 4 4M6 12h10"/>',
+ doc:'<path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/>'
+};
+function iconFor(t){
+ t=String(t||'').toLowerCase();
+ if(/lock|exit|terminat|penalt|vacate/.test(t))return IC.lock;
+ if(/deposit|refund/.test(t))return IC.wallet;
+ if(/rent|increase|hike|maintenance|charge|fee/.test(t))return IC.trend;
+ if(/notice|duration|period|register|stamp|date/.test(t))return IC.cal;
+ if(/repair|paint|wear|damage|maintain/.test(t))return IC.home;
+ if(/entry|enter|access/.test(t))return IC.exit;
+ return IC.doc;
+}
+function svg(inner,size,stroke){
+ return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="${stroke}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${inner}</svg>`;
+}
+function ring(pct,hasData){
+ const c=2*Math.PI*48,on=hasData?c*pct/100:0;
+ $('ring').innerHTML=`<circle cx="58" cy="58" r="48" fill="none" stroke="#6D63F0" stroke-width="12"/><circle cx="58" cy="58" r="48" fill="none" stroke="#FFD166" stroke-width="12" stroke-linecap="round" stroke-dasharray="${on.toFixed(1)} ${c.toFixed(1)}" transform="rotate(-90 58 58)"/>`;
+}
+const ORD={red:0,yellow:1,green:2};
+const CLS={red:'r',yellow:'y',green:'g'};
+const TAG={red:'High risk',yellow:'Check',green:'Fine'};
+
+function render(d){
+ last=d;
+ const all=(Array.isArray(d.clauses)?d.clauses:[]).map(c=>Object.assign({},c,{risk:ORD[c.risk]!==undefined?c.risk:'yellow'}))
+  .sort((a,b)=>ORD[a.risk]-ORD[b.risk]);
+ const hasData=all.length>0;
+ const nR=all.filter(c=>c.risk==='red').length,nY=all.filter(c=>c.risk==='yellow').length,nG=all.filter(c=>c.risk==='green').length;
+ const risk=Math.max(0,Math.min(100,Math.round(Number(d.risk_score)||0)));
+ const safety=100-risk;
+ $('sampleb').hidden=!isSample;$('sampleSp').hidden=isSample;
+ ring(safety,hasData);
+ const lv=$('lvl');
+ if(!hasData){
+  $('sc').textContent='-';$('scs').textContent='';
+  $('vt').textContent='We could not find an agreement';
+  lv.className='lvl n';lv.textContent='Try again';
+ }else{
+  $('sc').textContent=safety;$('scs').textContent='out of 100';
+  const fix=nR+nY;
+  $('vt').textContent=safety>=70&&nR===0?'Looks fine. Check the details below':safety>=40?(fix>0?`Okay, but fix ${fix} thing${fix>1?'s':''} first`:'Okay. Read the details below'):'Risky. Ask for changes before you sign';
+  if(safety>=70&&nR===0){lv.className='lvl l';lv.textContent='Low risk';}
+  else if(safety>=40){lv.className='lvl m';lv.textContent='Medium risk';}
+  else{lv.className='lvl h';lv.textContent='High risk';}
+ }
+ $('sum').textContent=esc(d.summary);
+ $('counts').hidden=!hasData;
+ $('nR').textContent=nR;$('nY').textContent=nY;$('nG').textContent=nG;
+
+ const box=$('cls');box.textContent='';
+ all.forEach(c=>{
+  const r=c.risk;
+  const el=mk('div','cl '+CLS[r]);
+  const ic=mk('div','ic');ic.innerHTML=svg(iconFor(c.title),22,'#fff');
+  const bd=mk('div','bd');
+  const hd=mk('div','hd');hd.append(mk('b',null,esc(c.title)),mk('span','tag',TAG[r]));
+  bd.append(hd);
+  if(c.excerpt)bd.append(mk('div','ex','"'+esc(c.excerpt)+'"'));
+  bd.append(mk('div','mn',esc(c.meaning)));
+  if(c.advice&&r!=='green')bd.append(mk('div','tip',esc(c.advice)));
+  if(c.better_clause&&r!=='green')bd.append(mk('div','tip w','Suggest this wording: '+esc(c.better_clause)));
+  el.append(ic,bd);box.append(el);
+ });
+ $('more').hidden=!hasData;
+ $('reg').textContent=esc(d.registration_note)||'We found nothing about the agreement period or registration. Please check the local rules.';
+ const m=$('mis');m.textContent='';
+ const miss=Array.isArray(d.missing)?d.missing:[];
+ $('misCard').hidden=!miss.length;
+ miss.forEach(x=>{const el=mk('div','cl y');const ic=mk('div','ic');ic.innerHTML=svg(IC.doc,22,'#fff');const bd=mk('div','bd');const hh=mk('div','hd');hh.append(mk('b',null,esc(x.title)));bd.append(hh,mk('div','mn',esc(x.why)));el.append(ic,bd);m.append(el);});
+ $('loc').textContent=esc(d.local_rules);
+ $('draft').textContent=esc(d.negotiation_draft);
+ $('copymsg').textContent='';$('savemsg').textContent='';
+}
+
+$('copy').addEventListener('click',async()=>{
+ try{await navigator.clipboard.writeText($('draft').textContent);$('copymsg').textContent='Copied.';}
+ catch(e){const r=document.createRange();r.selectNodeContents($('draft'));const s=getSelection();s.removeAllRanges();s.addRange(r);$('copymsg').textContent='The text is selected. Please copy it yourself.';}
+});
+
+function summaryText(){
+ const d=last||{};
+ const L=['RentSafe summary','',`Safety score: ${$('sc').textContent} out of 100`,$('vt').textContent,'',esc(d.summary),'','What to look at:'];
+ (Array.isArray(d.clauses)?d.clauses:[]).slice().sort((a,b)=>(ORD[a.risk]??1)-(ORD[b.risk]??1)).forEach(c=>{
+  L.push(`- [${TAG[ORD[c.risk]!==undefined?c.risk:'yellow']}] ${esc(c.title)}: ${esc(c.meaning)}`);
+  if(c.advice&&c.risk!=='green')L.push(`  What to do: ${esc(c.advice)}`);
+ });
+ if((d.missing||[]).length){L.push('','Missing clauses:');d.missing.forEach(x=>L.push(`- ${esc(x.title)}: ${esc(x.why)}`));}
+ if(d.registration_note)L.push('','Registration and stamp duty:',esc(d.registration_note));
+ if(d.negotiation_draft)L.push('','Message to landlord:',esc(d.negotiation_draft));
+ L.push('','This is not legal advice. Confirm with an expert before you sign.');
+ return L.join('\n');
+}
+$('save').addEventListener('click',async()=>{
+ const t=summaryText();
+ try{
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([t],{type:'text/plain;charset=utf-8'}));
+  a.download='rentsafe-summary.txt';document.body.append(a);a.click();a.remove();
+  $('savemsg').textContent='Summary saved to your downloads.';
+ }catch(e){
+  try{await navigator.clipboard.writeText(t);$('savemsg').textContent='Summary copied. Paste it in a note.';}
+  catch(e2){$('savemsg').textContent='Could not save. Please take a screenshot instead.';}
+ }
+});
+
+function say(){
+ if(!last||!('speechSynthesis' in window))return;
+ try{
+  speechSynthesis.cancel();
+  const parts=[last.summary].concat((last.clauses||[]).filter(c=>c.risk==='red').slice(0,3).map(c=>c.title+'. '+c.meaning));
+  const u=new SpeechSynthesisUtterance(parts.join('. '));
+  u.lang=lang==='hinglish'?'hi-IN':'en-IN';u.onend=()=>{$('stop').hidden=true;$('speak').hidden=false;};
+  speechSynthesis.speak(u);$('stop').hidden=false;$('speak').hidden=true;
+ }catch(e){}
+}
+$('speak').addEventListener('click',say);
+$('stop').addEventListener('click',()=>{try{speechSynthesis.cancel();}catch(e){}$('stop').hidden=true;$('speak').hidden=false;});
+if(!('speechSynthesis' in window))$('speak').hidden=true;
+
+/* ---------- deposit tracker ---------- */
+const fmt=d=>d.toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'});
+function drawDeposit(){
+ const d=store.get('dep');const card=$('dCard');
+ if(!d||!d.amt){card.hidden=true;return;}
+ card.hidden=false;
+ $('dBig').textContent='Rs '+Number(d.amt).toLocaleString('en-IN');
+ const o=$('dInfo');o.textContent='';
+ if(d.move&&d.days!==''&&d.days!=null){
+  const due=new Date(d.move+'T00:00:00');due.setDate(due.getDate()+Number(d.days));
+  const left=Math.ceil((due-new Date())/86400000);
+  o.append(mk('div',null,'Refund due by: '+fmt(due)));
+  o.append(mk('div',null,left>0?left+' days to go':left===0?'Due today':Math.abs(left)+' days late. Send your landlord a reminder.'));
+ }else o.append(mk('div','small','Add the date you leave and the refund days to see the due date.'));
+}
+function loadDeposit(){
+ const d=store.get('dep')||{};
+ $('dAmt').value=d.amt||'';$('dPaid').value=d.paid||'';$('dMove').value=d.move||'';$('dDays').value=d.days==null?'':d.days;
+ drawDeposit();
+}
+$('dSave').addEventListener('click',()=>{
+ store.set('dep',{amt:$('dAmt').value,paid:$('dPaid').value,move:$('dMove').value,days:$('dDays').value});
+ drawDeposit();scrollTo({top:0,behavior:'smooth'});
+});
+$('tosave').addEventListener('click',()=>{
+ const dp=(last&&last.deposit)||{};
+ if(dp.amount_inr)$('dAmt').value=dp.amount_inr;
+ if(dp.return_days!=null)$('dDays').value=dp.return_days;
+ show('deposit');
+});
+$('goDeposit').addEventListener('click',()=>show('deposit'));
+loadDeposit();
+
+/* ---------- move-in list ---------- */
+const ITEMS=['Walls and ceiling','Electricals, switches and fans','Taps, water and geyser','Doors and locks','AC, fridge, furniture (if provided)','Bathroom and toilet','Kitchen'];
+let mv=store.get('mv')||{};
+const photos={};
+const saveMv=()=>store.set('mv',mv);
+function drawMv(){
+ const L=$('mlist');L.textContent='';
+ ITEMS.forEach((name,i)=>{
+  const s=mv[i]||{c:'ok',n:''};
+  const w=mk('div','chk');
+  const hd=mk('div','hd');
+  const pill=mk('span','tag',s.c==='ok'?'OK':'Damaged');
+  const paint=ok=>{pill.style.background=ok?'#DCFCE7':'#FFE4E6';pill.style.color=ok?'#166534':'#9F1239';pill.textContent=ok?'OK':'Damaged';};
+  paint(s.c==='ok');
+  hd.append(mk('b',null,name),pill);
+  const sel=document.createElement('select');sel.setAttribute('aria-label',name+' condition');
+  [['ok','OK'],['dmg','Damaged, stained or broken']].forEach(([v,t])=>{const o=mk('option',null,t);o.value=v;if(s.c===v)o.selected=true;sel.append(o);});
+  sel.addEventListener('change',()=>{mv[i]=Object.assign({c:'ok',n:''},mv[i],{c:sel.value});saveMv();paint(sel.value==='ok');});
+  const note=document.createElement('input');note.placeholder='Note (optional)';note.value=s.n;note.setAttribute('aria-label',name+' note');note.style.marginTop='8px';
+  note.addEventListener('input',()=>{mv[i]=Object.assign({c:'ok',n:''},mv[i],{n:note.value});saveMv();});
+  const f=document.createElement('input');f.type='file';f.accept='image/*';f.multiple=true;f.style.marginTop='8px';f.setAttribute('aria-label',name+' photo');
+  const th=mk('div','thumbs');
+  const showTh=()=>{th.textContent='';(photos[i]||[]).forEach(u=>{const im=document.createElement('img');im.src=u;im.alt=name;th.append(im);});};
+  showTh();
+  f.addEventListener('change',()=>{Array.from(f.files).forEach(file=>{(photos[i]=photos[i]||[]).push(URL.createObjectURL(file));});f.value='';showTh();});
+  w.append(hd,sel,note,f,th);L.append(w);
+ });
+}
+$('mcopy').addEventListener('click',async()=>{
+ const lines=['Move-in report ('+fmt(new Date())+')'].concat(ITEMS.map((n,i)=>{const s=mv[i]||{c:'ok',n:''};return '- '+n+': '+(s.c==='ok'?'OK':'Damaged')+(s.n?' ('+s.n+')':'')+((photos[i]||[]).length?' ['+photos[i].length+' photo]':'');}));
+ const t=lines.join('\n');
+ try{await navigator.clipboard.writeText(t);$('mmsg').textContent='Report copied. Send it to your landlord on WhatsApp.';}
+ catch(e){$('mmsg').textContent=t;}
+});
+$('goMove').addEventListener('click',()=>show('move'));
+drawMv();
+</script>
+</body>
+</html>
